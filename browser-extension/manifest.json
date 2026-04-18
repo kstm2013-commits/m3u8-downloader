@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "HLS Capture Downloader",
+  "version": "0.3.0",
+  "description": "Capture HLS playlist requests and sync them to the local downloader for authorized debugging.",
+  "incognito": "spanning",
+  "permissions": [
+    "storage",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "HLS Capture Downloader",
+    "default_popup": "popup.html"
+  }
+}

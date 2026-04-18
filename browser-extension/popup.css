@@ -1,0 +1,256 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f1e8;
+  --panel: #fffdf8;
+  --border: #d7c7ac;
+  --text: #2f2418;
+  --muted: #7a6853;
+  --accent: #a34f2d;
+  --accent-strong: #7d3418;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "PingFang SC", sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(163, 79, 45, 0.16), transparent 30%),
+    linear-gradient(180deg, #f9f4eb 0%, var(--bg) 100%);
+  color: var(--text);
+}
+
+.app {
+  width: 420px;
+  min-height: 520px;
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.downloader-panel {
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.82);
+}
+
+.downloader-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.status-online {
+  color: #1e6a41;
+  background: #dff1e6;
+}
+
+.status-offline {
+  color: #8a3434;
+  background: #f4d8d8;
+}
+
+.recent-tasks strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.recent-task-list {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.recent-task-item,
+.recent-task-empty {
+  margin: 4px 0;
+}
+
+.filters {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.search-field,
+.toggle-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.search-field {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 253, 248, 0.92);
+}
+
+.toggle-field input {
+  margin: 0;
+}
+
+.results {
+  display: grid;
+  gap: 12px;
+}
+
+.result-item {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgba(90, 63, 31, 0.08);
+}
+
+.result-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.result-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.result-reasons,
+.result-content-type,
+.result-request-type,
+.result-sync-status {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.result-reasons {
+  color: #6e2c12;
+  background: #f4d7c7;
+}
+
+.result-content-type {
+  color: #5f513e;
+  background: #efe4d2;
+}
+
+.result-request-type {
+  color: #24445b;
+  background: #d8ebf8;
+}
+
+.result-sync-status {
+  color: #4d4d4d;
+  background: #ece7dd;
+}
+
+.result-url {
+  width: 100%;
+  min-height: 96px;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #e4d8c4;
+  border-radius: 12px;
+  resize: vertical;
+  font: 12px/1.5 "IBM Plex Mono", monospace;
+  color: var(--text);
+  background: #fffaf1;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.button {
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font: inherit;
+  color: #fffdf8;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.06);
+}
+
+.button-secondary {
+  color: var(--text);
+  background: #eadcc6;
+}
+
+.empty-state {
+  padding: 24px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  color: var(--muted);
+  background: rgba(255, 253, 248, 0.7);
+  text-align: center;
+}

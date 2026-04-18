@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HLS Capture Downloader</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>HLS Capture Downloader</h1>
+          <p>自动接收插件同步的 m3u8 任务，本地下载并显示进度。</p>
+        </div>
+        <div class="topbar-actions">
+          <input id="searchInput" type="search" placeholder="搜索文件名、来源、状态" />
+          <select id="statusFilter">
+            <option value="all">全部状态</option>
+            <option value="queued">排队中</option>
+            <option value="downloading">下载中</option>
+            <option value="paused">暂停中</option>
+            <option value="failed">失败</option>
+            <option value="completed">已完成</option>
+            <option value="cancelled">已取消</option>
+          </select>
+          <button id="retryFailedButton" class="button button-secondary">重试失败</button>
+          <button id="clearCompletedButton" class="button button-secondary">清理已完成</button>
+          <button id="settingsToggleButton" class="button button-secondary">设置</button>
+          <button id="newTaskButton" class="button">新建任务</button>
+        </div>
+      </header>
+
+      <section class="statusbar" id="statusBar">
+        <span>加载中...</span>
+      </section>
+
+      <section id="feedbackToast" class="feedback-toast hidden" aria-live="polite"></section>
+
+      <section class="panel hidden" id="manualCreatePanel">
+        <div class="panel-grid">
+          <label>
+            M3U8 地址
+            <input id="urlInput" type="url" placeholder="https://example.com/index.m3u8" />
+          </label>
+          <label>
+            文件名
+            <input id="fileNameInput" type="text" placeholder="video-name" />
+          </label>
+        </div>
+        <div class="panel-grid panel-grid-inline">
+          <label>
+            来源页面
+            <input id="sourcePageUrlInput" type="url" placeholder="https://example.com/player" />
+          </label>
+          <label>
+            仅测试前 N 个分片
+            <input id="maxSegmentsInput" type="number" min="0" placeholder="0 表示全部" />
+          </label>
+        </div>
+        <div class="panel-actions">
+          <button id="createTaskButton" class="button">创建任务</button>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="settingsPanel">
+        <div class="panel-grid settings-grid">
+          <label>
+            下载目录
+            <input id="downloadDirInput" type="text" placeholder="downloads" />
+          </label>
+          <label>
+            全局并发任务
+            <input id="maxConcurrentTasksInput" type="number" min="1" max="10" />
+          </label>
+          <label>
+            单任务分片线程
+            <input id="perTaskConcurrencyInput" type="number" min="1" max="20" />
+          </label>
+          <label>
+            分片失败重试次数
+            <input id="segmentRetryCountInput" type="number" min="1" max="10" />
+          </label>
+        </div>
+        <div class="checkbox-row">
+          <label><input id="autoStartDownloadsInput" type="checkbox" /> 自动开始下载</label>
+          <label><input id="autoImportEnabledInput" type="checkbox" /> 接受插件自动导入</label>
+          <label><input id="autoSelectBestQualityInput" type="checkbox" /> 自动选择最高画质</label>
+        </div>
+        <div id="settingsSaveStatus" class="settings-save-status muted">修改后点击“保存设置”，结果会显示在这里。</div>
+        <div class="panel-actions">
+          <button id="saveSettingsButton" class="button">保存设置</button>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="table-wrap">
+          <table class="task-table">
+            <thead>
+              <tr>
+                <th>文件名</th>
+                <th>来源</th>
+                <th>状态</th>
+                <th>分辨率</th>
+                <th>进度</th>
+                <th>速度</th>
+                <th>大小</th>
+                <th>剩余时间</th>
+                <th>输出路径</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBody"></tbody>
+          </table>
+        </section>
+
+        <aside class="detail-panel">
+          <div class="detail-header">
+            <h2>任务详情</h2>
+            <span id="detailStatusText" class="muted">未选择任务</span>
+          </div>
+          <div id="detailEmptyState" class="detail-empty">点击任意任务行查看来源、播放清单、错误信息和日志。</div>
+          <div id="detailContent" class="hidden">
+            <dl class="detail-list">
+              <div><dt>文件名</dt><dd id="detailFileName"></dd></div>
+              <div><dt>来源地址</dt><dd id="detailSourceUrl"></dd></div>
+              <div><dt>来源页面</dt><dd id="detailSourcePage"></dd></div>
+              <div><dt>解析清单</dt><dd id="detailPlaylistUrl"></dd></div>
+              <div><dt>清晰度流</dt><dd id="detailVariantUrl"></dd></div>
+              <div><dt>输出路径</dt><dd id="detailOutputPath"></dd></div>
+              <div><dt>最近错误</dt><dd id="detailError"></dd></div>
+            </dl>
+            <section class="log-section">
+              <h3>任务日志</h3>
+              <pre id="detailLogs"></pre>
+            </section>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <template id="taskRowTemplate">
+      <tr>
+        <td class="file-name"></td>
+        <td class="source"></td>
+        <td><span class="status-badge"></span></td>
+        <td class="resolution"></td>
+        <td>
+          <div class="progress-cell">
+            <div class="progress-bar"><span class="progress-fill"></span></div>
+            <span class="progress-text"></span>
+          </div>
+        </td>
+        <td class="speed"></td>
+        <td class="amount"></td>
+        <td class="eta"></td>
+        <td class="output-path"></td>
+        <td class="actions"></td>
+      </tr>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

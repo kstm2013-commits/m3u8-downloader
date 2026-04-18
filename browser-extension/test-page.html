@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HLS Capture Test Page</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: #f7f7f7;
+        color: #222;
+      }
+
+      main {
+        max-width: 640px;
+        padding: 24px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>HLS Capture Test</h1>
+      <p>页面加载后会主动发起一个以 .m3u8 结尾的请求，供扩展捕获验证。</p>
+      <p id="status">正在发送测试请求...</p>
+    </main>
+    <script>
+      const url = "https://example.com/test-stream.m3u8?source=extension-test";
+
+      fetch(url, { mode: "no-cors", cache: "no-store" })
+        .then(() => {
+          document.getElementById("status").textContent = `请求已发出: ${url}`;
+        })
+        .catch(() => {
+          document.getElementById("status").textContent = `请求已尝试发出: ${url}`;
+        });
+    </script>
+  </body>
+</html>

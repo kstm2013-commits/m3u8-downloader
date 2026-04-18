@@ -1,0 +1,11 @@
+{
+  "name": "hls-capture-downloader",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Browser HLS capture extension with a local downloader console.",
+  "scripts": {
+    "download:m3u8": "node scripts/m3u8_downloader.js",
+    "start:downloader": "node downloader/server.js",
+    "test:downloader": "node --test test/downloader.test.js"
+  }
+}

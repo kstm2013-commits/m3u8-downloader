@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HLS Capture Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>HLS Capture Downloader</h1>
+          <p>记录页面加载时观察到的 HLS 请求，并同步到本地下载器，仅用于已授权调试。</p>
+        </div>
+        <button id="clearButton" class="button button-secondary">清空</button>
+      </header>
+
+      <section class="summary">
+        <span id="countLabel">0 条结果</span>
+        <button id="copyButton" class="button">复制全部</button>
+      </section>
+
+      <section class="downloader-panel">
+        <div class="downloader-meta">
+          <span id="downloaderStatusBadge" class="status-pill status-offline">下载器离线</span>
+          <span id="downloaderStatusText">未检查</span>
+        </div>
+        <div class="recent-tasks">
+          <strong>最近同步任务</strong>
+          <ul id="recentTaskList" class="recent-task-list">
+            <li class="recent-task-empty">暂无同步记录</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="filters">
+        <label class="search-field" for="filterInput">
+          <span>筛选</span>
+          <input id="filterInput" type="search" value="m3u8" placeholder="m3u8 / mpd / ts / key / manifest" />
+        </label>
+        <label class="toggle-field" for="currentTabOnlyCheckbox">
+          <input id="currentTabOnlyCheckbox" type="checkbox" />
+          <span>仅当前标签页</span>
+        </label>
+      </section>
+
+      <section id="emptyState" class="empty-state">
+        暂无记录。打开目标页面并刷新，扩展会记录媒体相关请求，可再用筛选缩小到 HLS。
+      </section>
+
+      <section id="results" class="results"></section>
+    </main>
+
+    <template id="itemTemplate">
+      <article class="result-item">
+        <div class="result-meta">
+          <span class="result-method"></span>
+          <span class="result-time"></span>
+        </div>
+        <div class="result-flags">
+          <span class="result-reasons"></span>
+          <span class="result-content-type"></span>
+          <span class="result-request-type"></span>
+          <span class="result-sync-status"></span>
+        </div>
+        <textarea class="result-url" readonly></textarea>
+        <div class="result-actions">
+          <button class="button copy-single-button">复制</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
